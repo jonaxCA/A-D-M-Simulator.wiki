@@ -19,7 +19,7 @@ Proyecto en el que se arma un sistema distribuido para rastrear, monitorear, sim
 
 ¿Qué vamos a construir?
 
-- [text](https://github.com/jonaxCA/A-D-M-Simulator/wiki/Contexto-Proyecto-v1.0)
+- [Ver contexto del proyecto](https://github.com/jonaxCA/A-D-M-Simulator/wiki/Contexto-Proyecto-v1.0)
 
 ¿Cómo se conectan las piezas?
 
@@ -28,4 +28,8 @@ Proyecto en el que se arma un sistema distribuido para rastrear, monitorear, sim
 Preguntas frecuentes
 
 - [FAQ](https://github.com/jonaxCA/A-D-M-Simulator/wiki/FAQ)
+
+## Tareas actuales
+
+Checar github projects.
 
