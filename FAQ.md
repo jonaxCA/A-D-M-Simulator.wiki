@@ -1,0 +1,12 @@
+- ¿De qué trata el proyecto?
+- ¿Cuál es su propósito?
+- ¿Cuantos módulos tenemos? 
+- ¿Cómo se conectan entre si?
+- ¿Qué hace el módulo web?
+- ¿Qué hacen cada una de las apps cliente?
+- ¿Qué se guarda en cada base de datos?
+- ¿Cómo funciona el simulador?
+- ¿Qué metodología usamos?
+    - Scrum, con cada parcial correspondiendo a un sprint. Cada sprint se divide en forma de mini-cascada (objetivos, análisis, diseño, desglose, cronograma, cierre).
+- ¿Cuándo presentamos el proyecto final por mis compañeros en PEF?
+    - La fecha no cambia (23 de noviembre, grupo LJ 10am), pero mis compañeros que estén en PEF presentarán ellos solos unos días antes lo que hayamos alcanzado a desarrollar. Es decir, no es obligatorio haber terminado todo para cuando presenten nuestros compañeros del PEF.
