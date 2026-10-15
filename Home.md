@@ -15,19 +15,17 @@ Proyecto en el que se arma un sistema distribuido para rastrear, monitorear, sim
 
 ¿De dónde salió la idea?
 
-
+- [Ver propuesta original del profe](https://github.com/jonaxCA/A-D-M-Simulator/wiki/Propuesta-original)
 
 ¿Qué vamos a construir?
 
-
+- [text](https://github.com/jonaxCA/A-D-M-Simulator/wiki/Contexto-Proyecto-v1.0)
 
 ¿Cómo se conectan las piezas?
 
-
+- [Ver la arquitectura del sistema](https://github.com/jonaxCA/A-D-M-Simulator/wiki/Arquitectura-v1.0)
 
 Preguntas frecuentes
 
-
-
-La rúbrica que no es rúbrica
+- [FAQ](https://github.com/jonaxCA/A-D-M-Simulator/wiki/FAQ)
 
