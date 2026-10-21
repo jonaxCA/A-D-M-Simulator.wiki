@@ -9,8 +9,11 @@ Ahorita la web va directo a postgres, las apps de escritorio y móvil van a habl
 - ¿Qué hace el módulo web?
 Tiene el tablero público, el mapa por municipio, el monitoreo, el catálogo de enfermedades, la captura de casos, los usuarios y la bitácora, también ahí se arman los escenarios, se aprueban y se comparan. Cada rol administrador, epidemiólogo, analista, capturista ve solo lo que le toca
 - ¿Qué hacen cada una de las apps cliente?
+La app móvil de Android es para el trabajo de campo, registrar casos con ubicación, cámara y lectura de QR, la de escritorio es para el análisis más pesado, editar escenarios, lanzar corridas por lotes y compararlas en un mapa.
 - ¿Qué se guarda en cada base de datos?
+Postgres guarda lo principal, usuarios, casos, enfermedades, escenarios y resultados de las corridas, redis guarda cosas temporales como sesiones, tokens y las simulaciones.
 - ¿Cómo funciona el simulador?
+Por ahora es un modelo matemático en epidemiología que simula la propagación de una enfermedad infecciosa dividiendo a una población por grupos de edad que avanza día por día. Le das la población, los datos de la enfermedad y las intervenciones, y te regresa cuántos se contagian, se hospitalizan, mueren o se vacunan cada día, si falta algún dato no simula.
 - ¿Qué metodología usamos?
     - Scrum, con cada parcial correspondiendo a un sprint. Cada sprint se divide en forma de mini-cascada (objetivos, análisis, diseño, desglose, cronograma, cierre).
 - ¿Cuándo presentamos el proyecto final por mis compañeros en PEF?
