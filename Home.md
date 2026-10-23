@@ -23,7 +23,7 @@ Proyecto en el que se arma un sistema distribuido para rastrear, monitorear, sim
 
 ¿Cómo se conectan las piezas?
 
-- [Ver la arquitectura del sistema](https://github.com/jonaxCA/A-D-M-Simulator/wiki/Arquitectura-v1.0)
+- [Ver la arquitectura del sistema](https://github.com/jonaxCA/A-D-M-Simulator/wiki/Arquitectura-v2)
 
 Preguntas frecuentes
 
