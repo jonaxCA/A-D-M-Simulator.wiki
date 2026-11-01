@@ -1,15 +1,15 @@
-Estamos ahorita en el **parcial 2**.
+Estamos ahorita en el **parcial 3**.
 
-El **objetivo** es crear los 26 microservicios, contenedores Docker en cada uno, sus contratos y Redis.
+El **objetivo** es crear las aplicaciones cliente restantes, el simulador epidémico basado en agentes y su integración completa en GCP.
 
 Fechas de entrega:
 
-- Grupo 10am: **22 de octubre**
-- Grupo 2pm: **13 de octubre**
+- Grupo 10am: **23 de noviembre**
+- Grupo 2pm: **20 de noviembre** (por los pefistas) 
 
 # Simulador de respuestas a epidemias locales
 
-Proyecto en el que se arma un sistema distribuido para rastrear, monitorear, simular y evaluar epidemias así como intervenciones dirigidas para minimizar daños.
+Proyecto en el que se arma un sistema distribuido para monitorear y evaluar epidemias, así como simular posibles intervenciones dirigidas para minimizar daños.
 
 ## ¿En qué consiste?
 
@@ -23,7 +23,7 @@ Proyecto en el que se arma un sistema distribuido para rastrear, monitorear, sim
 
 ¿Cómo se conectan las piezas?
 
-- [Ver la arquitectura del sistema](https://github.com/jonaxCA/A-D-M-Simulator/wiki/Arquitectura-v2)
+- [Ver documentación del código fuente](https://github.com/jonaxCA/A-D-M-Simulator/blob/main/docs/decisiones.md)
 
 Preguntas frecuentes
 
@@ -31,5 +31,5 @@ Preguntas frecuentes
 
 ## Tareas actuales
 
-Checar github projects.
+Checar GitHub Projects.
 
