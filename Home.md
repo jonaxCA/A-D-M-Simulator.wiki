@@ -23,7 +23,7 @@ Proyecto en el que se arma un sistema distribuido para monitorear y evaluar epid
 
 ¿Cómo se conectan las piezas?
 
-- [Ver documentación del código fuente](https://github.com/jonaxCA/A-D-M-Simulator/blob/main/docs/decisiones.md)
+- [Ver documentación del código fuente](https://github.com/jonaxCA/A-D-M-Simulator/blob/main/docs)
 
 Preguntas frecuentes
 
