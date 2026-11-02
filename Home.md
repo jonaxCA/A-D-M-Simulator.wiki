@@ -11,6 +11,23 @@ Fechas de entrega:
 
 ---
 
+## 📚 Documentación completa
+
+Esta página es el resumen. Cada parte del documento de 150 páginas tiene su propia página en la wiki:
+
+| # | Página | Qué encuentras ahí |
+|---|---|---|
+| 1 | [Análisis del problema](Análisis-del-problema) | Por qué existe el proyecto, quién lo usa, el proceso actual y sus problemas, riesgos, leyes y ética |
+| 2 | [Requerimientos funcionales](Requerimientos-funcionales) | Los 107 requerimientos de lo que el sistema debe hacer (12 módulos) y los casos de uso |
+| 3 | [Requerimientos no funcionales](Requerimientos-no-funcionales) | Los 154 requerimientos de rendimiento, seguridad, usabilidad, ética y tecnología |
+| 4 | [Reglas de negocio y permisos](Reglas-de-negocio-y-permisos) | Las 32 reglas que siempre se cumplen, los perfiles y la matriz de permisos |
+| 5 | [Diseño original (primer parcial)](Diseño-original-(primer-parcial)) | Arquitectura planeada, modelo de PostgreSQL, MongoDB, Redis, prototipos y plan de trabajo |
+| 6 | [Microservicios del segundo parcial](Microservicios-del-segundo-parcial) | La ficha de cada uno de los 26 servicios: qué hace, rutas, permisos y pruebas |
+| 7 | [Pruebas y evidencias](Pruebas-y-evidencias) | Las 980 pruebas automáticas y las peticiones reales que demuestran que funciona |
+| 8 | [Trazabilidad, criterios y plan](Trazabilidad,-criterios-y-plan) | Qué está hecho, a medias o pendiente; criterios de aceptación; glosario; decisiones abiertas |
+
+---
+
 # Simulador de respuestas a epidemias locales
 
 Proyecto en el que se arma un sistema distribuido para **monitorear y evaluar epidemias**, así como **simular posibles intervenciones** (cierre de escuelas, cubrebocas, vacunación, testeo…) para comparar cuál conviene antes de aplicarla en la población real. Está pensado para el estado de **Nuevo León** (51 municipios, más de cinco millones de habitantes).
@@ -103,38 +120,78 @@ Flask + plantillas Jinja2 + gráficas de Highcharts.
 
 ## Arquitectura
 
+### En palabras simples
+
+Piensa en el sistema como un **hospital bien organizado**: llegan distintas personas (capturistas, epidemiólogas, analistas, público), entran por distintas puertas (la página web, una app de celular, una app de escritorio) y adentro hay **departamentos especializados**, cada uno con una sola responsabilidad. Todo lo importante queda archivado en un lugar central.
+
 ```mermaid
 flowchart LR
-    subgraph Clientes
-        WEB[Sistema web<br/>monolito Flask]
-        CON[Consola de pruebas<br/>:5260]
-        AND[App Android<br/>3.er parcial]
-        ESC[App escritorio<br/>3.er parcial]
-    end
+    U["<b>👥 Quién lo usa</b><br/><br/>Capturista de campo<br/>Epidemióloga<br/>Analista<br/>Administrador<br/>Público general"]
+    A["<b>🖥️ Por dónde entra</b><br/><br/>Página web<br/>App de celular *<br/>App de escritorio *<br/>Consola de pruebas<br/><br/><i>* próximo parcial</i>"]
+    S["<b>⚙️ Qué hace por dentro</b><br/><br/>🔐 Control de acceso<br/>📚 Catálogos<br/>📋 Registro de casos<br/>🧪 Escenarios<br/>📈 Simulación<br/>📊 Tablero y mapas<br/>🔔 Avisos y monitoreo"]
+    D["<b>💾 Dónde se guarda</b><br/><br/>Base de datos<br/>Memoria rápida"]
 
-    subgraph MS[26 microservicios]
-        ID[Identidad<br/>auth · sesiones · usuarios · roles]
-        CAT[Catálogos<br/>enfermedades · parametros · regiones<br/>poblacion · tipos-intervencion]
-        VIG[Vigilancia<br/>casos · sincronizacion]
-        ESCN[Escenarios<br/>escenarios · intervenciones · validacion<br/>aprobacion · escenarios-xml]
-        SIM[Simulación<br/>corridas · simulador · resultados<br/>comparacion · pareto]
-        ANA[Analítica<br/>indicadores · series · zonas]
-        PLA[Plataforma<br/>notificaciones · estado-servicios]
-    end
+    U --> A --> S --> D
 
-    PG[(PostgreSQL 16)]
-    RD[(Redis 7.4)]
-
-    WEB --> PG
-    CON -- "1. ¿dónde está cada servicio?" --> PLA
-    CON -- "2. llamada directa" --> MS
-    AND -.-> MS
-    ESC -.-> MS
-    MS --> PG
-    MS --> RD
+    classDef usr fill:#e8f1fb,stroke:#3b82c4,color:#0b2540
+    classDef app fill:#eaf7ee,stroke:#2f9e57,color:#0b2e17
+    classDef srv fill:#fff4e5,stroke:#e08a1e,color:#3d2400
+    classDef dat fill:#f1ecfb,stroke:#7b5cc4,color:#21123f
+    class U usr
+    class A app
+    class S srv
+    class D dat
 ```
 
-Ideas clave para entender cómo se conectan las piezas:
+**Cómo leer el diagrama (de izquierda a derecha):**
+
+1. **Quién lo usa.** Cada persona tiene un rol y el sistema solo le deja hacer lo que le corresponde. Por ejemplo, la capturista registra casos pero no puede aprobar escenarios.
+2. **Por dónde entra.** Hoy funcionan la **página web** y una **consola de pruebas** que usa el equipo. En el próximo parcial se suman la **app de celular** (para capturar casos en campo, incluso sin señal) y la **app de escritorio** (para armar y comparar escenarios).
+3. **Qué hace por dentro.** En lugar de un solo programa gigante, el sistema está dividido en **26 piezas pequeñas** («servicios»). Cada una hace una sola cosa. Si una falla, las demás siguen funcionando, y es más fácil mejorar una sin tocar las otras.
+4. **Dónde se guarda.** La **base de datos** guarda la información permanente (casos, escenarios, resultados). La **memoria rápida** guarda lo que se usa al momento, como quién tiene la sesión abierta y la **fila** de simulaciones pendientes.
+
+### Los 7 departamentos del sistema
+
+| Área | ¿Qué resuelve? | Ejemplo de uso |
+|---|---|---|
+| 🔐 **Control de acceso** | Verifica quién eres y qué tienes permitido hacer | Iniciar sesión; bloquear la cuenta tras 5 intentos fallidos |
+| 📚 **Catálogos** | Guarda la información de referencia: enfermedades, sus datos médicos, municipios y población | Consultar cuántos habitantes tiene Monterrey por grupo de edad |
+| 📋 **Registro de casos** | Recibe los casos de enfermos que se levantan en campo, sin duplicarlos | Una brigada sin señal guarda casos y los envía cuando recupera conexión |
+| 🧪 **Escenarios** | Permite armar una «receta» de medidas (cierres, cubrebocas, vacunación) y que una experta la apruebe | La analista propone cerrar escuelas 30 días; la epidemióloga lo revisa |
+| 📈 **Simulación** | Calcula cómo avanzaría la epidemia con esas medidas y compara opciones | Comparar «cerrar escuelas» contra «solo cubrebocas» |
+| 📊 **Tablero y mapas** | Muestra indicadores, curvas y el mapa por municipio | Ver en qué municipios hay más casos esta semana |
+| 🔔 **Avisos y monitoreo** | Avisa cuando algo termina y revisa que todo esté funcionando | «Tu simulación terminó»; ver qué servicio está caído |
+
+### Cómo se usa: del problema a la decisión
+
+Este es el recorrido principal del sistema, desde que alguien propone una medida hasta que se toma una decisión:
+
+```mermaid
+flowchart LR
+    P1["<b>1. Armar</b><br/>La analista propone<br/>una combinación de<br/>medidas (ej. cerrar<br/>escuelas + cubrebocas)"]
+    P2["<b>2. Revisar</b><br/>El sistema verifica<br/>que los datos<br/>tengan sentido"]
+    P3["<b>3. Aprobar</b><br/>Una epidemióloga<br/>distinta la aprueba<br/>o la rechaza"]
+    P4["<b>4. Simular</b><br/>El sistema calcula<br/>cómo avanzaría<br/>la epidemia"]
+    P5["<b>5. Comparar</b><br/>Se ponen lado a lado<br/>varios escenarios:<br/>vidas vs. costo"]
+    P6["<b>6. Decidir</b><br/>Las personas eligen;<br/>el sistema solo<br/>muestra opciones"]
+
+    P1 --> P2 --> P3 --> P4 --> P5 --> P6
+    P3 -. "si la rechaza,<br/>se corrige" .-> P1
+
+    classDef paso fill:#eef4fb,stroke:#3b82c4,color:#0b2540
+    classDef fin fill:#eaf7ee,stroke:#2f9e57,color:#0b2e17
+    class P1,P2,P3,P4,P5 paso
+    class P6 fin
+```
+
+- **Nadie se aprueba a sí mismo:** quien arma un escenario no puede aprobarlo; tiene que revisarlo otra persona.
+- **Solo se simula lo aprobado**, para que los resultados siempre partan de algo revisado por una experta.
+- **El sistema no decide:** muestra qué opciones salvan más vidas con menos costo (la «frontera de Pareto») y deja la decisión a las personas. Todo resultado lleva el aviso de que es una simulación, no una predicción.
+
+<details>
+<summary><b>🔧 Detalle técnico (para el equipo de desarrollo)</b></summary>
+
+<br/>
 
 - **Un puerto por servicio.** Todos escuchan en el `8000` dentro de su contenedor y publican el de su catálogo (5201 a 5262).
 - **No hay pasarela / API gateway** (decisión D13). La consola —y en el 3.er parcial las apps— le preguntan a `estado-servicios` la URL de cada servicio y lo llaman directo.
@@ -150,7 +207,7 @@ Ideas clave para entender cómo se conectan las piezas:
 - **Un rol de base de datos por servicio** (`svc_<servicio>`): cada servicio solo puede escribir sus propias tablas.
 - **Biblioteca común `epidemia_comun`:** respuestas XML/JSON, errores estandarizados, verificación de JWT, sesiones, caché, cola y candados en Redis, llamadas entre servicios, `/health` y Swagger.
 
-### Flujo principal: del escenario a la frontera de Pareto
+**Secuencia técnica del flujo principal:**
 
 ```mermaid
 sequenceDiagram
@@ -180,6 +237,10 @@ sequenceDiagram
     SIM->>NOT: Aviso RUN_FINISHED / RUN_FAILED
     A->>RES: Consulta curvas, compara corridas y pide Pareto
 ```
+
+</details>
+
+Ficha completa de cada servicio en **[Microservicios del segundo parcial](Microservicios-del-segundo-parcial)**.
 
 ---
 
@@ -436,6 +497,10 @@ python datos/scripts/prepara_base_pruebas.py
 ¿Qué vamos a construir?
 
 - [Ver contexto del proyecto](https://github.com/jonaxCA/A-D-M-Simulator/wiki/Contexto-Proyecto-v1.0)
+
+Documentación del segundo parcial
+
+- Ver el índice [📚 Documentación completa](#-documentación-completa) al inicio de esta página
 
 ¿Cómo se conectan las piezas?
 
